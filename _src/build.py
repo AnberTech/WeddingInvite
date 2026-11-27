@@ -17,6 +17,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,6 +43,7 @@ NAMES = {'tr': 'Türkçe', 'en': 'English', 'ar': 'العربية', 'de': 'Deuts
          'id': 'Bahasa Indonesia', 'it': 'Italiano', 'ja': '日本語', 'ko': '한국어', 'nl': 'Nederlands', 'pl': 'Polski', 'pt': 'Português',
          'ru': 'Русский', 'zh-Hans': '简体中文'}
 EMAIL = 'destek.anbertech@gmail.com'
+OG_IMAGE = BASE + 'og.jpg'   # paylaşım görseli 1200x630 (davetiyenin açılış ekranı; dilden bağımsız)
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d81b3c' d='M16 29S2.5 20.6 2.5 11.2C2.5 6.8 5.9 3.5 10 3.5c2.6 0 4.8 1.3 6 3.4 1.2-2.1 3.4-3.4 6-3.4 4.1 0 7.5 3.3 7.5 7.7C29.5 20.6 16 29 16 29z'/%3E%3C/svg%3E"   # davetiyedeki kalp simgesi (rehber sayfaları için)
 TOPICS = ('make', 'engage', 'rsvp')   # rehberler: online davetiye, nişan davetiyesi, katılım formu (_src/guides/<dil>.json)
 GUIDE_THEME = (":root{--bg:#f6f3ee;--card:#fffdf9;--soft:#efe8de;--line:#e2d9cc;--ink:#3f342b;--muted:#6f6154;--acc:#7a2c3b;"
@@ -163,7 +165,10 @@ def head(code, t, built):
             f'<meta property="og:locale" content="{LANG[code][2]}">\n'
             f'<meta property="og:title" content="{e(t["og_title"])}">\n'
             f'<meta property="og:description" content="{e(t["date_long"] + " · " + DEMO["venue"] + ", " + t["wx_city"])}">\n'
-            f'<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:image" content="{OG_IMAGE}">\n'
+            f'<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>')
 
 
@@ -236,22 +241,34 @@ def build_guides(G, gbuilt):
         for x in TOPICS:
             page = guide_page.render(code=c, dirn=LANG[c][1], og_locale=LANG[c][2], lang_names=NAMES, built=gbuilt, x=x, t=G[c], topics=TOPICS,
                                      url_of=lambda k, y: guide_url(k, G, y), home_url=url, cta_url=url(c), brand='WeddingInvite',
-                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=ICON)
+                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=ICON, og_image=OG_IMAGE)
             write(os.path.join(ROOT, sub_dir(c), G[c][f'{x}_slug'], 'index.html'), page)
 
 
+def lastmod(rel):
+    """Sayfanın gerçek son değişiklik tarihi (derleme tarihi değil): commit'lenmemiş değişiklik varsa bugün, yoksa son commit günü."""
+    p = os.path.join(ROOT, rel)
+    try:
+        if not subprocess.run(['git', 'status', '--porcelain', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip():
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            if d:
+                return d
+    except OSError:
+        pass
+    return datetime.date.today().isoformat()
+
+
 def sitemap(built, G=None, gbuilt=()):
-    today = datetime.date.today().isoformat()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for c in built:
-        out.append(f'  <url><loc>{url(c)}</loc><lastmod>{today}</lastmod>')
+        out.append(f'  <url><loc>{url(c)}</loc><lastmod>{lastmod(sub_dir(c) + "index.html")}</lastmod>')
         out += [f'    <xhtml:link rel="alternate" hreflang="{c2}" href="{url(c2)}" />' for c2 in built]
         out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}" />')
         out.append('  </url>')
     for x in TOPICS:
         for c in gbuilt:
-            out.append(f'  <url><loc>{guide_url(c, G, x)}</loc><lastmod>{today}</lastmod>')
+            out.append(f'  <url><loc>{guide_url(c, G, x)}</loc><lastmod>{lastmod(sub_dir(c) + G[c][f"{x}_slug"] + "/index.html")}</lastmod>')
             out += [f'    <xhtml:link rel="alternate" hreflang="{c2}" href="{guide_url(c2, G, x)}" />' for c2 in gbuilt]
             out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{guide_url("en" if "en" in gbuilt else gbuilt[0], G, x)}" />')
             out.append('  </url>')

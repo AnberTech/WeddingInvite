@@ -96,7 +96,7 @@ html[lang=ja] :is(h1,h2),html[lang^=zh] :is(h1,h2),html[lang=th] :is(h1,h2){text
 
 
 def render(*, code, dirn, og_locale, lang_names, built, x, t, topics, url_of, home_url, cta_url, brand, site_name, org,
-           email, theme_css, analytics='', extra_head='', icon=''):
+           email, theme_css, analytics='', extra_head='', icon='', og_image=''):
     """Bir rehber sayfasının tam HTML'i. url_of(code, x) -> mutlak adres; home_url(code) -> sitenin o dildeki ana sayfası."""
     u = url_of(code, x)
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{url_of(c, x)}">\n' for c in built)
@@ -136,7 +136,7 @@ def render(*, code, dirn, og_locale, lang_names, built, x, t, topics, url_of, ho
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:title" content="{e(t[f"{x}_title"])}">
 <meta property="og:description" content="{e(t[f"{x}_desc"])}">
-<meta name="twitter:card" content="summary">
+{f'<meta property="og:image" content="{og_image}">' + chr(10) + '<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">' + chr(10) if og_image else ''}<meta name="twitter:card" content="{"summary_large_image" if og_image else "summary"}">
 {f'<link rel="icon" href="{icon}">' + chr(10) if icon else ''}{extra_head}<style>{theme_css}
 {CSS}</style>
 {analytics}<script type="application/ld+json">{ld}</script>
