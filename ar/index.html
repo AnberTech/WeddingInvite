@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
-<title>WeddingInvite – دعوة زفاف إلكترونية (نموذج حي)</title>
+<title>دعوة زفاف إلكترونية – نموذج حي | WeddingInvite</title>
+<link rel="icon" type="image/png" sizes="96x96" href="https://wedding.anbertech.app/simge-96.png">
+<link rel="apple-touch-icon" href="https://wedding.anbertech.app/simge-180.png">
+<meta name="apple-mobile-web-app-title" content="دعوة زفاف">
+<meta name="application-name" content="دعوة زفاف">
 <meta name="description" content="دعوة زفاف وخطوبة إلكترونية برابط واحد: افتتاحية متحركة، موسيقى، عد تنازلي، الاتجاهات، الطقس، الإضافة إلى التقويم ونموذج تأكيد الحضور. نموذج حي.">
 <link rel="canonical" href="https://wedding.anbertech.app/ar/">
 <link rel="alternate" hreflang="tr" href="https://wedding.anbertech.app/">
@@ -31,8 +35,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://anbertech.github.io/#org","name":"AnberTech","url":"https://anbertech.github.io/","logo":"https://anbertech.github.io/assets/img/icon-512.png"},{"@type":"WebPage","@id":"https://wedding.anbertech.app/ar/#page","url":"https://wedding.anbertech.app/ar/","name":"WeddingInvite – دعوة زفاف إلكترونية (نموذج حي)","description":"دعوة زفاف وخطوبة إلكترونية برابط واحد: افتتاحية متحركة، موسيقى، عد تنازلي، الاتجاهات، الطقس، الإضافة إلى التقويم ونموذج تأكيد الحضور. نموذج حي.","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://wedding.anbertech.app/#site","name":"WeddingInvite","url":"https://wedding.anbertech.app/","publisher":{"@id":"https://anbertech.github.io/#org"}},"publisher":{"@id":"https://anbertech.github.io/#org"},"author":{"@id":"https://anbertech.github.io/#org"}}]}</script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d81b3c' d='M16 29S2.5 20.6 2.5 11.2C2.5 6.8 5.9 3.5 10 3.5c2.6 0 4.8 1.3 6 3.4 1.2-2.1 3.4-3.4 6-3.4 4.1 0 7.5 3.3 7.5 7.7C29.5 20.6 16 29 16 29z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://anbertech.github.io/#org","name":"AnberTech","url":"https://anbertech.github.io/","logo":"https://anbertech.github.io/assets/img/icon-512.png"},{"@type":"WebPage","@id":"https://wedding.anbertech.app/ar/#page","url":"https://wedding.anbertech.app/ar/","name":"دعوة زفاف إلكترونية – نموذج حي | WeddingInvite","description":"دعوة زفاف وخطوبة إلكترونية برابط واحد: افتتاحية متحركة، موسيقى، عد تنازلي، الاتجاهات، الطقس، الإضافة إلى التقويم ونموذج تأكيد الحضور. نموذج حي.","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://wedding.anbertech.app/#site","name":"WeddingInvite","url":"https://wedding.anbertech.app/","publisher":{"@id":"https://anbertech.github.io/#org"}},"publisher":{"@id":"https://anbertech.github.io/#org"},"author":{"@id":"https://anbertech.github.io/#org"}}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
   // Bilgisayar / yatay geniş ekran: davetiye kendini ortadaki telefon oranlı çerçevede açar (görüntü telefondakiyle birebir, tam çözünürlük).
@@ -1530,7 +1533,7 @@
     $('#closeText').textContent = CONFIG.closeText||''; $('#closeText2').textContent = CONFIG.closeText2||'';
     $('#footTag').textContent = CONFIG.footer;
     if(CONFIG.sample) $('#sample').hidden = false;
-    document.title = CONFIG.p1 + ' & ' + CONFIG.p2 + ' · ' + L.doc_title;
+    if(!CONFIG.sample) document.title = CONFIG.p1 + ' & ' + CONFIG.p2 + ' · ' + L.doc_title;
     var enc = encodeURIComponent;
     $('#mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + enc(CONFIG.venue + ' ' + (CONFIG.mapQuery || CONFIG.address));
     var iso = function(x){ return x.toISOString().replace(/[-:]|\.\d{3}/g,''); };

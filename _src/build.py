@@ -44,7 +44,16 @@ NAMES = {'tr': 'Türkçe', 'en': 'English', 'ar': 'العربية', 'de': 'Deuts
          'ru': 'Русский', 'zh-Hans': '简体中文'}
 EMAIL = 'destek.anbertech@gmail.com'
 OG_IMAGE = BASE + 'og.jpg'   # paylaşım görseli 1200x630 (davetiyenin açılış ekranı; dilden bağımsız)
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d81b3c' d='M16 29S2.5 20.6 2.5 11.2C2.5 6.8 5.9 3.5 10 3.5c2.6 0 4.8 1.3 6 3.4 1.2-2.1 3.4-3.4 6-3.4 4.1 0 7.5 3.3 7.5 7.7C29.5 20.6 16 29 16 29z'/%3E%3C/svg%3E"   # davetiyedeki kalp simgesi (rehber sayfaları için)
+
+
+def icons(name):
+    """Sekme simgesi (mühür), telefon ana ekranı / Safari favorileri simgesi (mermer üstünde mühür) ve ana ekran adı."""
+    return (f'<link rel="icon" type="image/png" sizes="96x96" href="{BASE}simge-96.png">\n'
+            f'<link rel="apple-touch-icon" href="{BASE}simge-180.png">\n'
+            f'<meta name="apple-mobile-web-app-title" content="{html.escape(name, quote=True)}">\n'
+            f'<meta name="application-name" content="{html.escape(name, quote=True)}">\n')
+
+
 TOPICS = ('make', 'engage', 'rsvp')   # rehberler: online davetiye, nişan davetiyesi, katılım formu (_src/guides/<dil>.json)
 GUIDE_THEME = (":root{--bg:#f6f3ee;--card:#fffdf9;--soft:#efe8de;--line:#e2d9cc;--ink:#3f342b;--muted:#6f6154;--acc:#7a2c3b;"
                "--f-head:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;--f-text:'Iowan Old Style','Palatino Linotype',Georgia,serif;"
@@ -156,6 +165,7 @@ def head(code, t, built):
          'isPartOf': {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'WeddingInvite', 'url': BASE, 'publisher': {'@id': ORG}},
          'publisher': {'@id': ORG}, 'author': {'@id': ORG}}]}
     return (f'<title>{e(t["seo_title"])}</title>\n'
+            f'{icons(t["app_name"])}'
             f'<meta name="description" content="{e(t["seo_desc"])}">\n'
             f'<link rel="canonical" href="{u}">\n'
             f'{alts}<link rel="alternate" hreflang="x-default" href="{url("en")}">\n'
@@ -174,7 +184,7 @@ def head(code, t, built):
 
 def js_strings(code, t):
     L = dict(t)
-    for k in ('seo_title', 'seo_desc', 'og_title', 'ics_desc', 'ics_alarm'):
+    for k in ('seo_title', 'seo_desc', 'app_name', 'og_title', 'ics_desc', 'ics_alarm'):
         L.pop(k, None)
     L['locale'] = LANG[code][3]
     L['music'] = 'muzik.m4a' if code == 'tr' else '../muzik.m4a'
@@ -235,13 +245,13 @@ def guide_url(code, G, x):
     return url(code) + G[code][f'{x}_slug'] + '/'
 
 
-def build_guides(G, gbuilt):
+def build_guides(G, gbuilt, T):
     org = {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL}
     for c in gbuilt:
         for x in TOPICS:
             page = guide_page.render(code=c, dirn=LANG[c][1], og_locale=LANG[c][2], lang_names=NAMES, built=gbuilt, x=x, t=G[c], topics=TOPICS,
                                      url_of=lambda k, y: guide_url(k, G, y), home_url=url, cta_url=url(c), brand='WeddingInvite',
-                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=ICON, og_image=OG_IMAGE)
+                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=None, extra_head=icons(T[c]['app_name']), og_image=OG_IMAGE)
             write(os.path.join(ROOT, sub_dir(c), G[c][f'{x}_slug'], 'index.html'), page)
 
 
@@ -335,7 +345,7 @@ def main():
             if errs:
                 sys.exit(f'guides/{c}.json hatalı:\n  ' + '\n  '.join(errs))
         gbuilt = [c for c in built if c in G]
-        build_guides(G, gbuilt)
+        build_guides(G, gbuilt, T)
     write(os.path.join(ROOT, 'sitemap.xml'), sitemap(built, G, gbuilt))
     write(os.path.join(ROOT, 'llms.txt'), llms(built, G, gbuilt))
     print('üretildi:', ', '.join(built), '| rehber:', ', '.join(gbuilt) or '-')
