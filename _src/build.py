@@ -5,7 +5,7 @@ Kullanım (depo kökünden):  python3 _src/build.py
 
 - Şablon: _src/template.html (görseller ve fontlar base64 gömülü; metinler {{anahtar}}, JS metinleri L.anahtar)
 - Metinler: _src/i18n/<dil>.json (yalnızca dosyası olan diller üretilir; tr zorunlu, kaynak dil). Denetim: _src/check_i18n.py
-- Türkçe kökte (/WeddingInvite/), diğer diller /WeddingInvite/<dil>/ klasöründe. muzik.m4a kökte ortak.
+- Türkçe kökte (wedding.anbertech.app/), diğer diller /<dil>/ klasöründe. muzik.m4a kökte ortak.
 - Ek fontlar: _src/fonts/ (Google Fonts, SIL OFL). Gömülü fontlar yalnız Latin + Türkçe harfleri kapsar; bir dilin metinlerinde
   latin-ext (ą ę ł …) ya da kiril harf varsa o parça otomatik gömülür. CJK, Arapça, Devanagari sistem fontlarına düşer (FONT_STACK).
 - Demo verisi (isimler, tarih, mekân, adres) her dilde aynı; yalnız metinler çevrilir. Katılım formu örnek: hiçbir yere veri göndermez.
@@ -26,7 +26,7 @@ import guide_page  # noqa: E402
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 SITE = 'https://anbertech.github.io/'
-BASE = SITE + 'WeddingInvite/'
+BASE = 'https://wedding.anbertech.app/'   # kendi alan adı; ana site taşınınca yalnız SITE değişecek
 ORG = SITE + '#org'
 
 # kod, yön, og:locale, Intl yerel ayarı, yazı sistemi
