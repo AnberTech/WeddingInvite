@@ -25,7 +25,7 @@ import guide_page  # noqa: E402
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
-SITE = 'https://anbertech.github.io/'
+SITE = 'https://anbertech.app/'
 BASE = 'https://wedding.anbertech.app/'   # kendi alan adı; ana site taşınınca yalnız SITE değişecek
 ORG = SITE + '#org'
 

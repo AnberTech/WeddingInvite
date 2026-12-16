@@ -1,6 +1,6 @@
 # WeddingInvite
 
-> WeddingInvite is an online wedding and engagement invitation that opens in the browser, made by AnberTech (https://anbertech.github.io/).
+> WeddingInvite is an online wedding and engagement invitation that opens in the browser, made by AnberTech (https://anbertech.app/).
 > Guests open one link: a sealed marble door opens (sweep the petals with a finger or blow into the microphone, then tap the seal),
 > then the invitation shows the couple, the invitation text and families, the date with add-to-calendar, the venue with directions,
 > an RSVP form, the weather for the day and a closing card, with background music and a countdown. No app or account is needed.
@@ -38,4 +38,4 @@ Guides are available in 16 languages (same paths under each language folder).
 
 ## Contact
 
-- Developer: AnberTech, https://anbertech.github.io/
+- Developer: AnberTech, https://anbertech.app/

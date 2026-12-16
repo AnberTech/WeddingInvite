@@ -154,7 +154,7 @@ def render(*, code, dirn, og_locale, lang_names, built, x, t, topics, url_of, ho
 <p class="contact">{e(t["g_contact"])} <a href="mailto:{email}">{email}</a></p></section>
 <section><h2>{e(t["g_other_h2"])}</h2><div class="topics">{others}</div></section>
 </main>
-<footer>© 2026 {e(site_name)} · <a href="https://anbertech.github.io/">AnberTech</a></footer>
+<footer>© 2026 {e(site_name)} · <a href="https://anbertech.app/">AnberTech</a></footer>
 </body>
 </html>
 '''
