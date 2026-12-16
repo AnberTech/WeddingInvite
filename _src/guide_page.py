@@ -150,7 +150,7 @@ def render(*, code, dirn, og_locale, lang_names, built, x, t, topics, url_of, ho
 <article class="content">{body}</article>
 <section class="box"><h2>{e(t["g_steps_h2"])}</h2><div class="steps">{steps}</div></section>
 <section class="faq"><h2>{e(t["g_faq_h2"])}</h2>{faq}</section>
-<section class="box cta"><h2>{e(t["g_cta_h2"])}</h2><p>{e(t["g_cta_p"])}</p><a class="btn" href="{cta_url}">{e(t["g_cta_btn"])}</a>
+<section class="box cta"><h2>{e(t["g_cta_h2"])}</h2><p>{e(t["g_cta_p"])}</p><a class="btn" data-say="rehber-davetiyeyi-gor" href="{cta_url}">{e(t["g_cta_btn"])}</a>
 <p class="contact">{e(t["g_contact"])} <a href="mailto:{email}">{email}</a></p></section>
 <section><h2>{e(t["g_other_h2"])}</h2><div class="topics">{others}</div></section>
 </main>

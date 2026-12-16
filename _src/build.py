@@ -156,6 +156,26 @@ def font_css(code, t):
     return f'<style>\n{chr(10).join(out)}\n</style>'
 
 
+# GoatCounter: hazır count.js kullanılmaz; o, adresin ? kısmını da gönderir ve orada davetlinin adı olabilir (?k=).
+# Yalnız sayfa yolu, başlık, geldiği site ve ekran genişliği gider. Olaylar: is/<dil>/<olay>, sayfada say('olay') ya da data-say="olay".
+COUNTER = '''<script>
+(function(){
+  var son={};
+  function gonder(v){ try{
+    if(location.hostname!=='wedding.anbertech.app'||navigator.webdriver||localStorage.getItem('skipgc')==='t') return;
+    v.s=screen.width; v.rnd=Math.random().toString(36).slice(2,7);
+    navigator.sendBeacon('https://anbertech.goatcounter.com/count?'+new URLSearchParams(v));
+  }catch(e){} }
+  window.say=function(o){ if(son[o]) return; son[o]=1; gonder({p:'is/'+document.documentElement.lang.toLowerCase()+'/'+o,t:o,e:'true'}); };
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('[data-say]'); if(a) window.say(a.getAttribute('data-say')); },true);
+  if(window.self!==window.top) return;   // bilgisayar çerçevesindeki ikinci kopya ziyaret saymaz
+  var v={p:'/WeddingInvite'+location.pathname.replace(/index\\.html$/,''),t:document.title};
+  try{ var u=new URL(document.referrer); if(u.hostname!==location.hostname) v.r=u.origin+u.pathname; }catch(e){}
+  gonder(v);
+})();
+</script>'''
+
+
 def head(code, t, built):
     u = url(code)
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{url(c)}">\n' for c in built)
@@ -179,7 +199,7 @@ def head(code, t, built):
             f'<meta property="og:image:width" content="1200">\n'
             f'<meta property="og:image:height" content="630">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
-            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>')
+            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n' + COUNTER)
 
 
 def js_strings(code, t):
@@ -251,7 +271,7 @@ def build_guides(G, gbuilt, T):
         for x in TOPICS:
             page = guide_page.render(code=c, dirn=LANG[c][1], og_locale=LANG[c][2], lang_names=NAMES, built=gbuilt, x=x, t=G[c], topics=TOPICS,
                                      url_of=lambda k, y: guide_url(k, G, y), home_url=url, cta_url=url(c), brand='WeddingInvite',
-                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=None, extra_head=icons(T[c]['app_name']), og_image=OG_IMAGE)
+                                     site_name='WeddingInvite', org=org, email=EMAIL, theme_css=GUIDE_THEME, icon=None, analytics=COUNTER + '\n', extra_head=icons(T[c]['app_name']), og_image=OG_IMAGE)
             write(os.path.join(ROOT, sub_dir(c), G[c][f'{x}_slug'], 'index.html'), page)
 
 

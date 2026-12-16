@@ -36,6 +36,22 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://anbertech.app/#org","name":"AnberTech","url":"https://anbertech.app/","logo":"https://anbertech.app/assets/img/icon-512.png"},{"@type":"WebPage","@id":"https://wedding.anbertech.app/fr/#page","url":"https://wedding.anbertech.app/fr/","name":"Faire-part de mariage en ligne – démo | WeddingInvite","description":"Faire-part de mariage et de fiançailles en ligne, en un seul lien : animation d’ouverture, musique, compte à rebours, itinéraire, météo, agenda, RSVP.","inLanguage":"fr","isPartOf":{"@type":"WebSite","@id":"https://wedding.anbertech.app/#site","name":"WeddingInvite","url":"https://wedding.anbertech.app/","publisher":{"@id":"https://anbertech.app/#org"}},"publisher":{"@id":"https://anbertech.app/#org"},"author":{"@id":"https://anbertech.app/#org"}}]}</script>
+<script>
+(function(){
+  var son={};
+  function gonder(v){ try{
+    if(location.hostname!=='wedding.anbertech.app'||navigator.webdriver||localStorage.getItem('skipgc')==='t') return;
+    v.s=screen.width; v.rnd=Math.random().toString(36).slice(2,7);
+    navigator.sendBeacon('https://anbertech.goatcounter.com/count?'+new URLSearchParams(v));
+  }catch(e){} }
+  window.say=function(o){ if(son[o]) return; son[o]=1; gonder({p:'is/'+document.documentElement.lang.toLowerCase()+'/'+o,t:o,e:'true'}); };
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('[data-say]'); if(a) window.say(a.getAttribute('data-say')); },true);
+  if(window.self!==window.top) return;   // bilgisayar çerçevesindeki ikinci kopya ziyaret saymaz
+  var v={p:'/WeddingInvite'+location.pathname.replace(/index\.html$/,''),t:document.title};
+  try{ var u=new URL(document.referrer); if(u.hostname!==location.hostname) v.r=u.origin+u.pathname; }catch(e){}
+  gonder(v);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
   // Bilgisayar / yatay geniş ekran: davetiye kendini ortadaki telefon oranlı çerçevede açar (görüntü telefondakiyle birebir, tam çözünürlük).
@@ -567,7 +583,7 @@
             <div class="sedef"><div class="dd" id="dDay"></div><div class="mon" id="dMon"></div><div class="yr" id="dYr"></div></div>
             <p class="when" id="dWhen"></p>
             <p class="hr" id="dHour"></p>
-            <a class="pill" id="calBtn" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4M10 10.5v4M8 12.5h4" stroke="currentColor" fill="none"/></svg>Ajouter à l’agenda</a>
+            <a class="pill" id="calBtn" data-say="takvim" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4M10 10.5v4M8 12.5h4" stroke="currentColor" fill="none"/></svg>Ajouter à l’agenda</a>
           </div>
         </section>
 
@@ -606,7 +622,7 @@
 <path class="vn" d="M77.3 -9.7Q85.0 -4.8 90.7 -1.9"/>
 <path class="lf" d="M84.0 -10.0C90.4 -6.4 99.8 -8.6 103.9 -12.0C99.6 -14.4 90.0 -14.4 84.0 -10.0Z"/></svg>
             <p class="ad" id="vAddr"></p>
-            <a class="pill" id="mapBtn" target="_blank" rel="noopener">Itinéraire<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5L11 14.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="pill" id="mapBtn" data-say="harita" target="_blank" rel="noopener">Itinéraire<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5L11 14.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </section>
 
@@ -809,7 +825,7 @@
   }
 
   /* ---------- mühür kırılır, kanatlar içeri açılır, içeriden ışık gelir, kamera kapıdan geçer ---------- */
-  function finish(){
+  function finish(){ if(window.say) say('davetiye-acildi');
     if(done) return; done=true; idle=false; blowStop(); audioInit(); clearTimeout(altT); $('#altBtn').classList.remove('show');
     intro.classList.add('opened','cracked'); crackSound();
     try{ navigator.vibrate&&navigator.vibrate([12,40,8]); }catch(e){}
@@ -1652,7 +1668,7 @@
       if(f.web.value){ goster(v); kapa(); return; }   // görünmez alan doluysa otomatik gönderimdir
       gon.disabled=true; msg.textContent=L.sending;
       new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); },900); })   // örnek sayfa: gönderilmiş gibi görünür, veri hiçbir yere gitmez
-        .then(function(j){ if(!j||!j.ok) throw 0; gon.disabled=false; msg.textContent=''; yaz(v); goster(v); kapa(); })
+        .then(function(j){ if(!j||!j.ok) throw 0; gon.disabled=false; msg.textContent=''; yaz(v); goster(v); kapa(); if(window.say) say('katilim-cevabi'); })
         .catch(function(){ gon.disabled=false; msg.textContent=L.err_send; });
     });
   })(); }catch(e){}
