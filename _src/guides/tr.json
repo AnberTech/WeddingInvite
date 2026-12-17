@@ -13,7 +13,7 @@
  "make_title": "Online Düğün Davetiyesi Hazırlama Rehberi | WeddingInvite",
  "make_desc": "Online düğün davetiyesinde neler olmalı, davet metni nasıl yazılır, link ne zaman gönderilir? Basılı davetiyeyle birlikte kullanma ipuçları ve örnekler.",
  "make_h1": "Online düğün davetiyesi nasıl hazırlanır?",
- "make_lead": "Tek bir linkle açılan dijital davetiye; tarihi, mekânı, yol tarifini ve katılım cevabını misafirinize aynı yerde sunar. Neleri içermesi ve ne zaman gönderilmesi gerektiğini anlatıyoruz.",
+ "make_lead": "Online düğün davetiyesinde çiftin isimleri, aileler, tarih ve saat, mekânın açık adresi ve katılım cevabı yer alır; hepsi tek linkte açılır. Yaygın alışkanlık, linki düğünden altı ila sekiz hafta önce göndermektir.",
  "make_card": "Davetiyede olması gerekenler, metin örnekleri ve linki gönderme zamanı.",
  "make_body": [
   [
@@ -151,7 +151,7 @@
  "rsvp_title": "Düğün Katılım Formu (LCV / RSVP) Rehberi | WeddingInvite",
  "rsvp_desc": "LCV ve RSVP ne demek, düğün katılım formunda hangi bilgiler sorulmalı? Son cevap tarihi, hatırlatma ve kişi sayısı planlaması için pratik ipuçları.",
  "rsvp_h1": "Düğün katılım formu: LCV ve RSVP rehberi",
- "rsvp_lead": "Kaç kişinin geleceğini bilmek; masa, ikram ve bütçe planının temelidir. Katılım formunu nasıl kuracağınızı ve cevapları nasıl toplayacağınızı anlatıyoruz.",
+ "rsvp_lead": "Düğün katılım formunda üç soru yeterlidir: ad soyad, katılıp katılamayacağı ve kaç kişi geleceği. Son cevap tarihini, mekânın kesin sayı istediği günden bir iki hafta önceye koyun. LCV, “Lütfen Cevap Veriniz” demektir.",
  "rsvp_card": "LCV ne demek, formda neler sorulur, son tarih ve hatırlatma.",
  "rsvp_body": [
   [
