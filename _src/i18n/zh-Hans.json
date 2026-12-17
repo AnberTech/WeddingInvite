@@ -1,6 +1,6 @@
 {
  "seo_title": "婚礼请柬 – 电子请柬、邀请函在线演示 | WeddingInvite",
-  "app_name": "婚礼请柬",
+ "app_name": "婚礼请柬",
  "seo_desc": "一个链接即可发送婚礼与订婚电子请柬：开场动画、音乐、倒计时、路线导航、天气、添加到日历、出席回复表单。在线演示。",
  "og_title": "Elif & Ege · 婚礼请柬 · WeddingInvite",
  "date_long": "2027年6月12日 星期六 19:00",
@@ -103,5 +103,6 @@
  "kick_arch": "去年今日",
  "src_arch": "{city} · {date}实测，非预报",
  "ics_desc": "欢迎查看我们的婚礼请柬。（WeddingInvite 示例请柬）",
- "ics_alarm": "{title}就在明天"
+ "ics_alarm": "{title}就在明天",
+ "demo_note": "这是演示页面：您的回复不会发送给任何人。"
 }

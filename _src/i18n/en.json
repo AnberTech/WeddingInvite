@@ -1,6 +1,6 @@
 {
  "seo_title": "Wedding Invite – Online Wedding Invitation (Live Demo)",
-  "app_name": "Wedding Invite",
+ "app_name": "Wedding Invite",
  "seo_desc": "Online wedding and engagement invitations in one link: opening animation, music, countdown, directions, weather, add to calendar and RSVP form. Live demo.",
  "og_title": "Elif & Ege · Wedding Invitation · WeddingInvite",
  "date_long": "Saturday, June 12, 2027 · 7:00 PM",
@@ -103,5 +103,6 @@
  "kick_arch": "This day last year",
  "src_arch": "{city} · measured on {date}, not a forecast",
  "ics_desc": "Welcome to our wedding invitation. (WeddingInvite sample invitation)",
- "ics_alarm": "{title} is tomorrow"
+ "ics_alarm": "{title} is tomorrow",
+ "demo_note": "This is a demo: your answer was not sent to anyone."
 }

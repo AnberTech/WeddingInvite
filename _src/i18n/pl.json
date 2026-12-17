@@ -1,6 +1,6 @@
 {
  "seo_title": "Zaproszenie ślubne online – demo na żywo | WeddingInvite",
-  "app_name": "Zaproszenie ślubne",
+ "app_name": "Zaproszenie ślubne",
  "seo_desc": "Zaproszenie na ślub i zaręczyny online w jednym linku: animacja otwarcia, muzyka, odliczanie, dojazd, pogoda, dodanie do kalendarza i formularz RSVP.",
  "og_title": "Elif & Ege · Zaproszenie na ślub · WeddingInvite",
  "date_long": "sobota, 12 czerwca 2027 · 19:00",
@@ -103,5 +103,6 @@
  "kick_arch": "Ten dzień rok temu",
  "src_arch": "{city} · pomiar z {date}, to nie prognoza",
  "ics_desc": "Witamy na stronie naszego zaproszenia ślubnego. (Przykładowe zaproszenie WeddingInvite)",
- "ics_alarm": "Jutro: {title}"
+ "ics_alarm": "Jutro: {title}",
+ "demo_note": "To strona demonstracyjna: odpowiedź nie została nikomu wysłana."
 }

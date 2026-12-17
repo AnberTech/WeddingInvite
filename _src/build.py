@@ -3,7 +3,7 @@
 
 Kullanım (depo kökünden):  python3 _src/build.py
 
-- Şablon: _src/template.html (görseller ve fontlar base64 gömülü; metinler {{anahtar}}, JS metinleri L.anahtar)
+- Şablon: _src/template.html (görseller ve fontlar base64 gömülü; derlerken g/ klasörüne ayrı dosya olarak çıkar, bkz. disari(); metinler {{anahtar}}, JS metinleri L.anahtar)
 - Metinler: _src/i18n/<dil>.json (yalnızca dosyası olan diller üretilir; tr zorunlu, kaynak dil). Denetim: _src/check_i18n.py
 - Türkçe kökte (wedding.anbertech.app/), diğer diller /<dil>/ klasöründe. muzik.m4a kökte ortak.
 - Ek fontlar: _src/fonts/ (Google Fonts, SIL OFL). Gömülü fontlar yalnız Latin + Türkçe harfleri kapsar; bir dilin metinlerinde
@@ -13,6 +13,7 @@ Jekyll "_" ile başlayan klasörleri yayınlamaz; _src sitede görünmez.
 """
 import base64
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -213,7 +214,30 @@ def js_strings(code, t):
     return json.dumps(L, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 
-def render(tpl, code, t, built):
+DISARI = {}   # g/<özet>.<uzantı> -> içerik
+
+
+def disari(page, code):
+    """Sayfaya gömülü görsel ve fontları g/ klasöründeki ortak dosyalara çevirir: HTML ~1,9 MB yerine ~150 KB olur
+    (Googlebot ilk 2 MB'ı okur), dosyalar 16 dilde bir kez iner. 2 KB'tan küçükler ve ses gömülü kalır."""
+    up = '' if code == 'tr' else '../'
+
+    def f(m):
+        if len(m.group(0)) < 2048:
+            return m.group(0)
+        raw = base64.b64decode(m.group(2))
+        name = f'g/{hashlib.sha1(raw).hexdigest()[:12]}.{m.group(1).split("/")[1]}'
+        DISARI[name] = raw
+        return up + name
+    page = re.sub(r'data:((?:image|font)/(?:webp|png|woff2));base64,([A-Za-z0-9+/=]+)', f, page)
+    # açılış ekranının görselleri ve yazıları HTML okunur okunmaz insin
+    ilk = dict.fromkeys(re.findall(r'<img class="(?:sealh|pfl [a-z]+)"[^>]*?src="([^"]+)"', page)
+                        + re.findall(r'\.leaf\.[lr]>\.face\{background-image:url\(([^)]+)\)', page) + re.findall(r"patlas\.src='([^']+)'", page))
+    pre = ''.join(f'<link rel="preload" as="image" href="{x}">\n' for x in ilk if x.startswith(up + 'g/'))
+    return page.replace('<link rel="canonical"', pre + '<link rel="canonical"', 1)
+
+
+def render(tpl, code, t, built, g=None):
     def ph(m):
         k = m.group(1)
         if k == '@lang':
@@ -224,6 +248,8 @@ def render(tpl, code, t, built):
             return head(code, t, built)
         if k == '@css':
             return font_css(code, t)
+        if k == '@guides':
+            return ' · '.join(f'<a href="{g[x + "_slug"]}/" style="color:inherit">{e(g[x + "_name"])}</a>' for x in TOPICS) if g else ''
         if k == '@L':
             return js_strings(code, t)
         if k not in t:
@@ -349,8 +375,18 @@ def main():
     built = [c for c, *_ in LANGS if c in T]
     for c in built:
         d = os.path.join(ROOT, sub_dir(c))
-        write(os.path.join(d, 'index.html'), render(tpl, c, T[c], built))
+        gp = os.path.join(SRC, 'guides', f'{c}.json')
+        g = json.loads(read(gp)) if os.path.exists(gp) else None
+        write(os.path.join(d, 'index.html'), disari(render(tpl, c, T[c], built, g), c))
         write(os.path.join(d, 'takvim.ics'), ics(c, T[c]))
+    gk = os.path.join(ROOT, 'g')
+    os.makedirs(gk, exist_ok=True)
+    for f in os.listdir(gk):
+        if 'g/' + f not in DISARI:
+            os.remove(os.path.join(gk, f))
+    for name, raw in DISARI.items():
+        with open(os.path.join(ROOT, name), 'wb') as fh:
+            fh.write(raw)
     G, gbuilt = {}, []
     gdir = os.path.join(SRC, 'guides')
     if os.path.isdir(gdir):

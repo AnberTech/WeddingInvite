@@ -1,6 +1,6 @@
 {
  "seo_title": "Invito di matrimonio digitale – demo | WeddingInvite",
-  "app_name": "Invito di matrimonio",
+ "app_name": "Invito di matrimonio",
  "seo_desc": "Partecipazione di nozze e invito di fidanzamento online in un solo link: animazione, musica, conto alla rovescia, percorso, meteo, calendario, RSVP. Demo.",
  "og_title": "Elif & Ege · Partecipazione di nozze · WeddingInvite",
  "date_long": "sabato 12 giugno 2027 · ore 19:00",
@@ -103,5 +103,6 @@
  "kick_arch": "Quel giorno, un anno fa",
  "src_arch": "{city} · misurato il {date}, non è una previsione",
  "ics_desc": "Benvenuti nel nostro invito di nozze. (Invito di esempio WeddingInvite)",
- "ics_alarm": "Domani: {title}"
+ "ics_alarm": "Domani: {title}",
+ "demo_note": "Questa è una demo: la tua risposta non è stata inviata a nessuno."
 }

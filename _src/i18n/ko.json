@@ -1,6 +1,6 @@
 {
  "seo_title": "모바일 청첩장 – 라이브 데모 | WeddingInvite",
-  "app_name": "모바일 청첩장",
+ "app_name": "모바일 청첩장",
  "seo_desc": "링크 하나로 보내는 모바일 청첩장·약혼 초대장: 오프닝 애니메이션, 음악, 카운트다운, 길찾기, 날씨, 캘린더 추가, 참석 여부(RSVP) 폼. 라이브 데모.",
  "og_title": "Elif & Ege · 청첩장 · WeddingInvite",
  "date_long": "2027년 6월 12일 토요일 오후 7시",
@@ -103,5 +103,6 @@
  "kick_arch": "작년 오늘",
  "src_arch": "{city} · {date} 관측값, 예보 아님",
  "ics_desc": "저희 청첩장을 찾아 주셔서 감사합니다. (WeddingInvite 샘플 청첩장)",
- "ics_alarm": "내일은 {title}입니다"
+ "ics_alarm": "내일은 {title}입니다",
+ "demo_note": "이 페이지는 데모입니다. 답변은 누구에게도 전송되지 않았습니다."
 }

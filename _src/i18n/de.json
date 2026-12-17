@@ -1,6 +1,6 @@
 {
  "seo_title": "Hochzeitseinladung online – Live-Demo | WeddingInvite",
-  "app_name": "Hochzeitseinladung",
+ "app_name": "Hochzeitseinladung",
  "seo_desc": "Online-Hochzeitseinladung und Verlobungseinladung per Link: Öffnungsanimation, Musik, Countdown, Anfahrt, Wetter, Kalendereintrag, Zusageformular. Demo.",
  "og_title": "Elif & Ege · Hochzeitseinladung · WeddingInvite",
  "date_long": "Samstag, 12. Juni 2027 · 19:00 Uhr",
@@ -103,5 +103,6 @@
  "kick_arch": "Dieser Tag im Vorjahr",
  "src_arch": "{city} · gemessen am {date}, keine Prognose",
  "ics_desc": "Willkommen zu unserer Hochzeitseinladung. (WeddingInvite-Beispieleinladung)",
- "ics_alarm": "Morgen: {title}"
+ "ics_alarm": "Morgen: {title}",
+ "demo_note": "Dies ist eine Demo: Ihre Antwort wurde an niemanden gesendet."
 }

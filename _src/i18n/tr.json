@@ -1,6 +1,6 @@
 {
  "seo_title": "Düğün Davetiyesi – Online, Canlı Örnek | WeddingInvite",
-  "app_name": "Düğün Davetiyesi",
+ "app_name": "Düğün Davetiyesi",
  "seo_desc": "Tek linkte online düğün ve nişan davetiyesi: açılış animasyonu, müzik, geri sayım, yol tarifi, hava durumu, takvime ekleme, katılım formu. Canlı örnek.",
  "og_title": "Elif & Ege · Düğün Davetiyesi · WeddingInvite",
  "date_long": "12 Haziran 2027, Cumartesi · 19:00",
@@ -103,5 +103,6 @@
  "kick_arch": "Geçen yıl bu gün",
  "src_arch": "{city} · {date} ölçümü, tahmin değil",
  "ics_desc": "Düğün davetiyemize hoş geldiniz. (WeddingInvite örnek davetiye)",
- "ics_alarm": "{title} yarın"
+ "ics_alarm": "{title} yarın",
+ "demo_note": "Bu bir örnek sayfa: cevabınız kimseye gönderilmedi."
 }

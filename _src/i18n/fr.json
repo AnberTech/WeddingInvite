@@ -1,6 +1,6 @@
 {
  "seo_title": "Faire-part de mariage en ligne – démo | WeddingInvite",
-  "app_name": "Faire-part de mariage",
+ "app_name": "Faire-part de mariage",
  "seo_desc": "Faire-part de mariage et de fiançailles en ligne, en un seul lien : animation d’ouverture, musique, compte à rebours, itinéraire, météo, agenda, RSVP.",
  "og_title": "Elif & Ege · Faire-part de mariage · WeddingInvite",
  "date_long": "samedi 12 juin 2027 · 19 h 00",
@@ -103,5 +103,6 @@
  "kick_arch": "Ce jour l’an dernier",
  "src_arch": "{city} · mesuré le {date}, pas une prévision",
  "ics_desc": "Bienvenue sur notre faire-part de mariage. (Faire-part d’exemple WeddingInvite)",
- "ics_alarm": "{title}, c’est demain"
+ "ics_alarm": "{title}, c’est demain",
+ "demo_note": "Ceci est une démo : votre réponse n'a été envoyée à personne."
 }

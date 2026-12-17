@@ -1,6 +1,6 @@
 {
  "seo_title": "Trouwkaart – digitaal en online, live demo | WeddingInvite",
-  "app_name": "Trouwkaart",
+ "app_name": "Trouwkaart",
  "seo_desc": "Digitale trouwkaart en verlovingskaart in één link: openingsanimatie, muziek, aftellen, routebeschrijving, weer, agenda en RSVP-formulier. Live demo.",
  "og_title": "Elif & Ege · Trouwkaart · WeddingInvite",
  "date_long": "zaterdag 12 juni 2027 · 19.00 uur",
@@ -103,5 +103,6 @@
  "kick_arch": "Deze dag vorig jaar",
  "src_arch": "{city} · gemeten op {date}, geen voorspelling",
  "ics_desc": "Welkom bij onze trouwkaart. (WeddingInvite-voorbeelduitnodiging)",
- "ics_alarm": "Morgen: {title}"
+ "ics_alarm": "Morgen: {title}",
+ "demo_note": "Dit is een demo: je antwoord is naar niemand verstuurd."
 }

@@ -1,6 +1,6 @@
 {
  "seo_title": "Convite de casamento online – demo | WeddingInvite",
-  "app_name": "Convite de casamento",
+ "app_name": "Convite de casamento",
  "seo_desc": "Convite de casamento e noivado online em um só link: animação de abertura, música, contagem regressiva, rota, clima, agenda e confirmação de presença.",
  "og_title": "Elif & Ege · Convite de casamento · WeddingInvite",
  "date_long": "sábado, 12 de junho de 2027 · 19h",
@@ -103,5 +103,6 @@
  "kick_arch": "Este dia no ano passado",
  "src_arch": "{city} · medido em {date}, não é previsão",
  "ics_desc": "Boas-vindas ao nosso convite de casamento. (Convite de exemplo WeddingInvite)",
- "ics_alarm": "Amanhã: {title}"
+ "ics_alarm": "Amanhã: {title}",
+ "demo_note": "Esta é uma demonstração: sua resposta não foi enviada a ninguém."
 }
