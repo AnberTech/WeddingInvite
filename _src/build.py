@@ -181,7 +181,7 @@ def head(code, t, built):
     u = url(code)
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{url(c)}">\n' for c in built)
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'logo': SITE + 'assets/img/icon-512.png'},
+        {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'logo': SITE + 'assets/img/icon-512.png', 'sameAs': ['https://apps.apple.com/developer/id1811127694', 'https://play.google.com/store/apps/dev?id=8544528764901482268', 'https://github.com/AnberTech', 'https://alternativeto.net/user/anbertech/']},
         {'@type': 'WebPage', '@id': u + '#page', 'url': u, 'name': t['seo_title'], 'description': t['seo_desc'], 'inLanguage': code,
          'isPartOf': {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'WeddingInvite', 'url': BASE, 'publisher': {'@id': ORG}},
          'publisher': {'@id': ORG}, 'author': {'@id': ORG}}]}
@@ -292,7 +292,7 @@ def guide_url(code, G, x):
 
 
 def build_guides(G, gbuilt, T):
-    org = {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL}
+    org = {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL, 'sameAs': ['https://apps.apple.com/developer/id1811127694', 'https://play.google.com/store/apps/dev?id=8544528764901482268', 'https://github.com/AnberTech', 'https://alternativeto.net/user/anbertech/']}
     for c in gbuilt:
         for x in TOPICS:
             page = guide_page.render(code=c, dirn=LANG[c][1], og_locale=LANG[c][2], lang_names=NAMES, built=gbuilt, x=x, t=G[c], topics=TOPICS,
